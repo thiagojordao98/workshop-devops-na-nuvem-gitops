@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- backend/deploy.yml
+- backend/service.yml
+- frontend/deploy.yml
+- frontend/service.yml
+
+
+
+images:
+- name: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/workshop/production/backend
+  newName: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/workshop/production/backend
+  newTag: 9d77e49e385e7e11c9c2e74d37a82f5507fc10d9
+- name: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/workshop/production/frontend
+  newName: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/workshop/production/frontend
+  newTag: 9d77e49e385e7e11c9c2e74d37a82f5507fc10d9
